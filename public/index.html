@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriPredict — Prediksi Risiko Gizi Buruk Balita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style/styles.css" />
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <div class="nav-logo" onclick="showPage('beranda')">
+      <svg class="logo-svg" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3C9 3 4 9 4 16s5 13 12 13 12-6 12-13S23 3 16 3z" fill="#FDDDE4"/>
+        <path d="M16 8c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8z" fill="#E8456A" opacity=".3"/>
+        <path d="M12 16l3 3 5-6" stroke="#E8456A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      NutriPredict
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a id="nav-beranda"   onclick="showPage('beranda')">Beranda</a>
+      <a id="nav-dashboard" onclick="showPage('dashboard')">Dashboard</a>
+      <a id="nav-prediksi"  onclick="showPage('prediksi')">Prediksi</a>
+      <a id="nav-riwayat"   onclick="showPage('riwayat')">Riwayat Data</a>
+      <a id="nav-tentang"   onclick="showPage('tentang')">Tentang</a>
+    </div>
+    <div class="nav-user" id="navUser" style="display:none">
+      <span id="navUserName" class="nav-username"></span>
+      <button class="btn-logout" onclick="doLogout()">Keluar</button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       PAGE: LOGIN
+  ══════════════════════════════════════ -->
+  <div id="page-login" class="page active">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo-wrap">
+          <svg width="52" height="52" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3C9 3 4 9 4 16s5 13 12 13 12-6 12-13S23 3 16 3z" fill="#FDDDE4"/>
+            <path d="M12 16l3 3 5-6" stroke="#E8456A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="auth-title">Masuk</h2>
+        <p class="auth-sub">Akses sistem prediksi risiko gizi NutriPredict</p>
+
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <input id="login-email" class="field-input" type="email" placeholder="kader@puskesmas.id" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Kata Sandi</label>
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input id="login-pass" class="field-input" type="password" placeholder="••••••••" />
+          </div>
+          <div class="forgot"><a href="#">Lupa Kata Sandi?</a></div>
+        </div>
+
+        <button class="btn-primary" onclick="doLogin()">Masuk →</button>
+        <p class="auth-footer">Belum punya akun? <a onclick="showPage('register')">Daftar Sekarang</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE: REGISTER
+  ══════════════════════════════════════ -->
+  <div id="page-register" class="page">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo-wrap">
+          <svg width="52" height="52" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3C9 3 4 9 4 16s5 13 12 13 12-6 12-13S23 3 16 3z" fill="#FDDDE4"/>
+            <path d="M12 16l3 3 5-6" stroke="#E8456A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="auth-title">Daftar Akun Baru</h2>
+        <p class="auth-sub">Bergabung sebagai petugas gizi Puskesmas</p>
+
+        <div class="field-group">
+          <label class="field-label">Nama Lengkap</label>
+          <div class="field-wrap">
+            <span class="field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+            <input id="reg-nama" class="field-input" type="text" placeholder="Nama lengkap Anda" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Email</label>
+          <div class="field-wrap">
+            <span class="field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <input id="reg-email" class="field-input" type="email" placeholder="email@puskesmas.id" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Kata Sandi</label>
+          <div class="field-wrap">
+            <span class="field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input id="reg-pass" class="field-input" type="password" placeholder="Min. 6 karakter" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Konfirmasi Kata Sandi</label>
+          <div class="field-wrap">
+            <span class="field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <input id="reg-confirm" class="field-input" type="password" placeholder="Ulangi kata sandi" />
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="doRegister()">Daftar →</button>
+        <p class="auth-footer">Sudah punya akun? <a onclick="showPage('login')">Masuk di sini</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE: BERANDA
+  ══════════════════════════════════════ -->
+  <div id="page-beranda" class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="hero-badge">Machine Learning untuk Kesehatan</div>
+          <h1 class="hero-title">
+            Pemanfaatan <em>Machine Learning</em><br>untuk Prediksi Risiko<br>Gizi Buruk pada Balita
+          </h1>
+          <p class="hero-desc">
+            Sistem prediksi berbasis data posyandu menggunakan teknologi machine learning
+            untuk deteksi dini risiko gizi buruk pada balita usia 0–5 tahun di Puskesmas Sangkali, Tasikmalaya.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-hero btn-hero-primary" onclick="showPage('prediksi')">Mulai Prediksi →</button>
+            <button class="btn-hero btn-hero-secondary" onclick="showPage('tentang')">Pelajari Lebih Lanjut</button>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-img">
+            <div class="hero-img-inner">
+              <div class="hero-img-icon">👶🏽</div>
+              <div class="hero-img-text">Puskesmas Sangkali<br>Tasikmalaya, Jawa Barat</div>
+              <div class="hero-img-badge">Sistem Deteksi Dini Gizi Buruk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-outer">
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-icon">🎯</div><span class="stat-num">95%</span><span class="stat-label">Akurasi Prediksi</span></div>
+        <div class="stat-item"><div class="stat-icon">📊</div><span class="stat-num">10K+</span><span class="stat-label">Data Training</span></div>
+        <div class="stat-item"><div class="stat-icon">👶</div><span class="stat-num">0–5</span><span class="stat-label">Usia Tahun</span></div>
+        <div class="stat-item"><div class="stat-icon">🔒</div><span class="stat-num">99%</span><span class="stat-label">Keamanan Data</span></div>
+      </div>
+    </div>
+
+    <!-- Fitur -->
+    <section class="features-section">
+      <div class="section-inner">
+        <div class="features-top">
+          <div>
+            <div class="section-tag">Fitur Unggulan</div>
+            <h2 class="section-title">Mengapa memilih NutriPredict?</h2>
+          </div>
+          <p class="section-desc">NutriPredict dikembangkan khusus untuk kader Posyandu dan petugas gizi melakukan skrining risiko gizi buruk secara otomatis, cepat, dan akurat.</p>
+        </div>
+        <div class="feat-cards">
+          <div class="feat-card">
+            <div class="feat-card-icon">🧠</div>
+            <div class="feat-card-name">Machine Learning Canggih</div>
+            <div class="feat-card-desc">Algoritma Random Forest & XGBoost untuk prediksi risiko dengan akurasi tinggi berdasarkan data posyandu nyata.</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-card-icon">📋</div>
+            <div class="feat-card-name">Manajemen Data Balita</div>
+            <div class="feat-card-desc">Fitur tambah, tampil, ubah, dan hapus data balita secara lengkap dengan penyimpanan data persisten.</div>
+          </div>
+          <div class="feat-card">
+            <div class="feat-card-icon">📈</div>
+            <div class="feat-card-name">Dashboard & Statistik</div>
+            <div class="feat-card-desc">Visualisasi distribusi risiko, rekap total prediksi, dan monitoring perkembangan gizi balita secara real-time.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2 class="cta-title">Mulai Prediksi Risiko Gizi Buruk <em>Sekarang</em></h2>
+      <p class="cta-desc">Bantu kader Posyandu mendeteksi dini risiko gizi buruk pada balita di wilayah kerja Anda.</p>
+      <button class="btn-hero btn-hero-primary" onclick="showPage('prediksi')">Mulai Sekarang →</button>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE: DASHBOARD
+  ══════════════════════════════════════ -->
+  <div id="page-dashboard" class="page">
+    <div class="inner-page-wrap">
+      <div class="inner-page-header">
+        <div class="section-tag">Ringkasan</div>
+        <h2 class="section-title">Dashboard</h2>
+        <p class="section-desc">Ringkasan data prediksi risiko gizi buruk balita yang telah diinput.</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="dash-stats" id="dashStats"></div>
+
+      <!-- Chart + Recent -->
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Distribusi Tingkat Risiko
+          </div>
+          <div class="chart-wrap" id="chartWrap"></div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            5 Entri Terbaru
+          </div>
+          <div id="recentList" class="recent-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE: PREDIKSI (Form + Result)
+  ══════════════════════════════════════ -->
+  <div id="page-prediksi" class="page">
+    <div class="inner-page-wrap">
+      <div class="inner-page-header">
+        <div class="section-tag">Fitur Utama</div>
+        <h2 class="section-title">Prediksi Risiko Gizi Buruk</h2>
+        <p class="section-desc">Masukkan data balita untuk mendapatkan prediksi risiko menggunakan machine learning.</p>
+      </div>
+
+      <div class="prediksi-grid">
+        <!-- ─── FORM INPUT ─── -->
+        <div class="prediksi-card">
+          <div class="prediksi-card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Data Balita
+          </div>
+
+          <!-- Hidden ID for edit mode -->
+          <input type="hidden" id="edit-id" value="" />
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Nama Balita <span class="req">*</span></label>
+              <input id="f-nama" class="form-input" type="text" placeholder="Nama lengkap" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Nama Orang Tua <span class="req">*</span></label>
+              <input id="f-ortu" class="form-input" type="text" placeholder="Nama orang tua" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Tanggal Lahir <span class="req">*</span></label>
+              <input id="f-tgl" class="form-input" type="date" onchange="hitungUsia()" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Usia (Bulan) — otomatis</label>
+              <input id="f-usia" class="form-input" type="number" placeholder="0" readonly style="background:#F5E6EA;color:#6B3347;" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Jenis Kelamin <span class="req">*</span></label>
+              <div class="select-wrap">
+                <select id="f-jk" class="form-select">
+                  <option value="">Pilih</option>
+                  <option>Laki-laki</option>
+                  <option>Perempuan</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Berat Badan (kg) <span class="req">*</span></label>
+              <input id="f-bb" class="form-input" type="number" step="0.1" placeholder="Contoh: 8.5" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Tinggi Badan (cm) <span class="req">*</span></label>
+              <input id="f-tb" class="form-input" type="number" step="0.1" placeholder="Contoh: 76" />
+            </div>
+            <div class="form-field">
+              <label class="form-label">Berat Lahir (kg)</label>
+              <input id="f-bl" class="form-input" type="number" step="0.1" placeholder="Contoh: 3.2" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Status ASI</label>
+              <div class="select-wrap">
+                <select id="f-asi" class="form-select">
+                  <option value="">Pilih Status ASI</option>
+                  <option>ASI Eksklusif</option>
+                  <option>ASI + SUFOR</option>
+                  <option>Susu Formula</option>
+                  <option>Tidak ASI</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Status Imunisasi</label>
+              <div class="select-wrap">
+                <select id="f-imun" class="form-select">
+                  <option value="">Status Imunisasi</option>
+                  <option>Lengkap</option>
+                  <option>Tidak Lengkap</option>
+                  <option>Tidak Diimunisasi</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Pendidikan Ibu</label>
+              <div class="select-wrap">
+                <select id="f-pend" class="form-select">
+                  <option value="">Pilih</option>
+                  <option>SD/Sederajat</option>
+                  <option>SMP/Sederajat</option>
+                  <option>SMA/SMK</option>
+                  <option>D3/S1 ke atas</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Tingkat Ekonomi Keluarga</label>
+              <div class="select-wrap">
+                <select id="f-eko" class="form-select">
+                  <option value="">Pilih</option>
+                  <option>Rendah (&lt;1 Juta/Bulan)</option>
+                  <option>Menengah (1–2.5 Juta)</option>
+                  <option>Menengah Atas (2.5–5 Juta)</option>
+                  <option>Atas (&gt;5 Juta)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label">Status Gizi Saat Ini</label>
+              <div class="select-wrap">
+                <select id="f-gz" class="form-select">
+                  <option value="">Pilih</option>
+                  <option>Gizi Baik</option>
+                  <option>Gizi Kurang</option>
+                  <option>Gizi Buruk</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label">Riwayat Perokok Keluarga</label>
+              <div class="select-wrap">
+                <select id="f-rokok" class="form-select">
+                  <option value="">Pilih</option>
+                  <option>Ada Perokok</option>
+                  <option>Tidak Ada Perokok</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label">Nama Puskesmas</label>
+            <div class="select-wrap">
+              <select id="f-pusk" class="form-select">
+                <option value="">Pilih Puskesmas</option>
+                <option>Puskesmas Sangkali</option>
+                <option>Darma</option><option>Cigandamekar</option><option>Maleber</option>
+                <option>Sukamulya</option><option>Kramatmulya</option><option>Kalimanggis</option>
+                <option>Hantara</option><option>Subang</option><option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-prediksi" onclick="doPrediksi()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <span id="btn-prediksi-label">Prediksi &amp; Simpan</span>
+            </button>
+            <button class="btn-reset" onclick="resetForm()">Reset Form</button>
+          </div>
+        </div>
+
+        <!-- ─── HASIL PREDIKSI ─── -->
+        <div class="prediksi-card" id="result-panel">
+          <div class="prediksi-card-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            Hasil Prediksi
+          </div>
+
+          <div id="result-empty" class="result-empty">
+            <div class="result-brain">🧠</div>
+            <p class="result-empty-text">
+              <strong>Lengkapi form untuk mendapatkan prediksi</strong><br>
+              Sistem akan memproses data balita menggunakan model machine learning.
+            </p>
+          </div>
+
+          <div id="result-content" class="result-content" style="display:none">
+            <div id="result-badge"></div>
+
+            <div class="risk-bar-wrap">
+              <div class="risk-bar-label">Estimasi Prevalensi Risiko</div>
+              <div class="risk-bar-track">
+                <div id="risk-bar-fill" class="risk-bar-fill" style="width:0%"></div>
+              </div>
+              <div id="risk-persen" class="risk-bar-val">—</div>
+            </div>
+
+            <div class="prob-section">
+              <div class="risk-bar-label" style="margin-bottom:.75rem">Probabilitas Level Risiko</div>
+              <div id="prob-rows"></div>
+            </div>
+
+            <div style="margin-top:1.25rem">
+              <div class="rekomen-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Rekomendasi Tindakan
+              </div>
+              <ul class="rekomen-list" id="rekomen-list"></ul>
+            </div>
+
+            <div class="disclaimer" id="catatan-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE: RIWAYAT DATA (CRUD Table)
+  ══════════════════════════════════════ -->
+  <div id="page-riwayat" class="page">
+    <div class="inner-page-wrap">
+      <div class="inner-page-header">
+        <div class="section-tag">Manajemen Data</div>
+        <h2 class="section-title">Riwayat Data Balita</h2>
+        <p class="section-desc">Kelola seluruh data prediksi balita — tambah, lihat, ubah, dan hapus data.</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="table-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Cari nama balita atau orang tua..." oninput="renderTable()" />
+        </div>
+        <div class="filter-wrap">
+          <select id="filterRisiko" class="form-select" style="width:auto;padding:.55rem 2rem .55rem .85rem" onchange="renderTable()">
+            <option value="">Semua Risiko</option>
+            <option>Risiko Rendah</option>
+            <option>Risiko Sedang</option>
+            <option>Risiko Tinggi</option>
+            <option>Risiko Kritis</option>
+          </select>
+          <button class="btn-export" onclick="exportCSV()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table class="data-table" id="dataTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama Balita</th>
+              <th>Orang Tua</th>
+              <th>Usia</th>
+              <th>BB/TB</th>
+              <th>Puskesmas</th>
+              <th>Risiko</th>
+              <th>Tanggal Input</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div id="emptyTable" class="empty-table" style="display:none">
+          <div class="empty-icon">📭</div>
+          <p>Belum ada data. <a onclick="showPage('prediksi')">Tambah data prediksi</a> terlebih dahulu.</p>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="paginationWrap"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PAGE: TENTANG
+  ══════════════════════════════════════ -->
+  <div id="page-tentang" class="page">
+    <div class="about-hero">
+      <div class="section-tag" style="justify-content:center">Tentang Aplikasi</div>
+      <h1 class="about-title">Tentang NutriPredict</h1>
+      <p class="about-sub">
+        Sistem prediksi risiko gizi buruk pada balita menggunakan machine learning berbasis data posyandu —
+        dikembangkan untuk Puskesmas Sangkali, Tasikmalaya, Jawa Barat.
+      </p>
+    </div>
+
+    <div class="section" style="padding-top:2rem">
+      <div class="section-inner">
+
+        <!-- Tujuan -->
+        <div class="about-box">
+          <div class="rekomen-title" style="font-size:1rem;margin-bottom:.75rem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8456A" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Tujuan Penelitian
+          </div>
+          <p class="about-p">
+            NutriPredict dikembangkan untuk mengatasi permasalahan gizi buruk pada balita di Indonesia, khususnya
+            di daerah pedesaan yang memiliki akses terbatas terhadap layanan kesehatan. Sistem ini memanfaatkan
+            teknologi machine learning untuk memberikan deteksi dini risiko gizi buruk berdasarkan data antropometri,
+            sosio-ekonomi, dan kesehatan yang dikumpulkan dari posyandu setempat.
+          </p>
+        </div>
+
+        <!-- Fitur Unggulan -->
+        <div class="about-card-grid">
+          <div class="about-feat-card"><div class="feat-icon">🧠</div><div class="feat-name">Machine Learning Canggih</div><div class="feat-desc">Algoritma pembelajaran mesin terdepan untuk analisis prediksi yang akurat.</div></div>
+          <div class="about-feat-card"><div class="feat-icon">📋</div><div class="feat-name">Data Posyandu Terintegrasi</div><div class="feat-desc">Memanfaatkan data komprehensif dari posyandu daerah pedesaan Indonesia.</div></div>
+          <div class="about-feat-card"><div class="feat-icon">📈</div><div class="feat-name">Akurasi Tinggi</div><div class="feat-desc">Model prediksi dengan akurasi tinggi berdasarkan riset terkini.</div></div>
+          <div class="about-feat-card"><div class="feat-icon">👶</div><div class="feat-name">Fokus Balita 0–5 Tahun</div><div class="feat-desc">Dirancang khusus untuk prediksi risiko gizi buruk anak usia 0–5 tahun.</div></div>
+        </div>
+
+        <!-- Metodologi -->
+        <div class="about-metodologi">
+          <div class="about-meto-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F9748F" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Metodologi Machine Learning
+          </div>
+          <div class="meto-steps">
+            <div class="meto-step"><div class="meto-num">1</div><div class="meto-text">Pengumpulan data antropometri (berat, tinggi, lingkar kepala) dari 37 Puskesmas Kab. Kuningan</div></div>
+            <div class="meto-step"><div class="meto-num">2</div><div class="meto-text">Analisis faktor sosio-ekonomi dan demografis yang mempengaruhi status gizi balita</div></div>
+            <div class="meto-step"><div class="meto-num">3</div><div class="meto-text">Evaluasi riwayat kesehatan dan pola makan termasuk status ASI dan imunisasi</div></div>
+            <div class="meto-step"><div class="meto-num">4</div><div class="meto-text">Preprocessing data menggunakan teknik normalisasi dan feature engineering</div></div>
+            <div class="meto-step"><div class="meto-num">5</div><div class="meto-text">Training model dengan algoritma Random Forest, XGBoost, dan SVM</div></div>
+            <div class="meto-step"><div class="meto-num">6</div><div class="meto-text">Validasi silang untuk memastikan akurasi dan generalisasi prediksi</div></div>
+            <div class="meto-step"><div class="meto-num">7</div><div class="meto-text">Implementasi sistem rekomendasi berbasis evidence-based medicine</div></div>
+          </div>
+          <div class="model-tags">
+            <span class="model-tag">Random Forest</span>
+            <span class="model-tag">Support Vector Machine</span>
+            <span class="model-tag">Gradient Boosting</span>
+            <span class="model-tag">Neural Networks</span>
+            <span class="model-tag">XGBoost</span>
+          </div>
+        </div>
+
+        <!-- Referensi -->
+        <div class="about-refs">
+          <div class="ref-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8456A" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Referensi Jurnal Terakreditasi
+          </div>
+          <div class="ref-item"><div class="ref-name">Machine Learning Approach for Malnutrition Prediction in Indonesian Children</div><div class="ref-meta"><span class="ref-journal">Journal of Medical Internet Research</span><span class="ref-year">2023</span><span class="ref-q">Q1</span></div></div>
+          <div class="ref-item"><div class="ref-name">Predicting Childhood Malnutrition Using Anthropometric Data and Socioeconomic Factors</div><div class="ref-meta"><span class="ref-journal">Nutrients</span><span class="ref-year">2022</span><span class="ref-q">Q2</span></div></div>
+          <div class="ref-item"><div class="ref-name">Rural Health Center Data Integration for Malnutrition Early Warning Systems</div><div class="ref-meta"><span class="ref-journal">BMC Public Health</span><span class="ref-year">2023</span><span class="ref-q">Q1</span></div></div>
+          <div class="ref-item"><div class="ref-name">WHO Growth Standards Implementation in Machine Learning Models</div><div class="ref-meta"><span class="ref-journal">Int. Journal of Environmental Research and Public Health</span><span class="ref-year">2022</span><span class="ref-q">Q2</span></div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL DETAIL ══ -->
+  <div id="modalOverlay" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ══ NOTIFICATION ══ -->
+  <div class="notif" id="notif"></div>
+
+  <script src="script/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "versi": "v3",
+  "tanggal_training": "2026-05-04 20:45",
+  "total_sampel": 56,
+  "fitur": [
+    "balita_diukur",
+    "log_balita_diukur",
+    "log_balita_pendek",
+    "log_prevalensi",
+    "rasio_pendek_per_100",
+    "kab_rasio_gizi_kurang",
+    "kab_rasio_kurus",
+    "kab_rasio_pendek",
+    "gizi_buruk_mean",
+    "gizi_buruk_trend"
+  ],
+  "classifier": "GradientBoosting",
+  "regressor": "Ridge",
+  "f1_weighted": 0.9556,
+  "accuracy": 0.9643,
+  "mae_persen": 0.145,
+  "r2": 0.9943,
+  "dataset_sumber": [
+    "stts_gz_blt_stntng_brdsrkn_ndks_tb_mnrt_kcmtn_psksms_thn_2023.csv",
+    "jumlah_balita_gizi_buruk_berdasarkan_puskesmas_di_kot.csv",
+    "dinkes-od_17107_jml_balita__kategori_balita_gizi_buruk_v5_data.csv"
+  ],
+  "catatan_peningkatan": [
+    "Dataset diperluas dari 34 \u2192 56 sampel (+65%)",
+    "Fitur diperluas dari 3 \u2192 10 fitur",
+    "Ditambahkan fitur konteks kabupaten (rasio gizi_kurang, kurus, pendek)",
+    "Ditambahkan fitur tren gizi buruk multi-tahun Tasikmalaya",
+    "Hyperparameter tuning via GridSearchCV",
+    "Ensemble VotingClassifier untuk stabilitas prediksi"
+  ]
+}
